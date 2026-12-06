@@ -309,3 +309,9 @@ catalog, dream and concept rows against the origin, including IDs and parent
 links. Never commit snapshots or import files. Keep origin data and DNS backups
 until rollback is retired. Export D1 and reconcile any new writes before any
 rollback to an origin database.
+
+### Worker development
+
+The Cloudflare entry point routes requests into typed Effect programs. Database and AI generation services are supplied at the request boundary. D1 owns the atomic daily counter and the transaction that creates a dream and its concepts. Schema validates public inputs before any model call.
+
+Run `npm ci && npm run check` for strict Worker types, ESLint, Prettier, and SQLite-backed API tests. The existing Vite client has its own lockfile and build. Run `bash scripts/effect-source.sh` to check out the installed Effect version's official source in a local, untracked reference directory.

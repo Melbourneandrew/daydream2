@@ -6,3 +6,6 @@ __pycache__/
 .wrangler/
 
 client/dist/
+
+node_modules/
+.wrangler/

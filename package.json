@@ -1,0 +1,27 @@
+{
+  "name": "daydream-edge",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "effect": "4.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "wrangler": "4.171.0"
+  },
+  "scripts": {
+    "format": "prettier --write cloudflare/*.{ts,mjs} *.json",
+    "format:check": "prettier --check cloudflare/*.{ts,mjs} *.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint cloudflare/*.ts --max-warnings 0",
+    "test": "tsx --test cloudflare/*.test.mjs",
+    "check": "npm run format:check && npm run typecheck && npm run lint && npm test"
+  }
+}
