@@ -1,0 +1,79 @@
+{
+  "name": "daydream2",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./client/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1", "/v1/*", "/health"]
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "daydream.melbourneandrew.com",
+      "custom_domain": true
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "daydream2-prod",
+      "database_id": "d3ead53b-e589-4310-8fda-8f09536019db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "RATE",
+      "namespace_id": "8390240",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "GATEWAY": "default",
+    "DAILY_CALLS": "1000"
+  },
+  "env": {
+    "staging": {
+      "name": "daydream2-stage",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [],
+      "ai": {
+        "binding": "AI"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "daydream2-stage",
+          "database_id": "1ddc9a00-8eae-423a-b28d-c2083907e4f1",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "ratelimits": [
+        {
+          "name": "RATE",
+          "namespace_id": "8390241",
+          "simple": {
+            "limit": 12,
+            "period": 60
+          }
+        }
+      ],
+      "vars": {
+        "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+        "GATEWAY": "default",
+        "DAILY_CALLS": "100"
+      }
+    }
+  }
+}

@@ -283,3 +283,29 @@ docker-compose up client          # Frontend only
 ## License
 
 This project is open source and available under the [MIT License](LICENSE).
+
+## Cloudflare deployment
+
+The Vite client and its same-origin API run in one Worker. D1 stores the original
+SQLite schema, with a separate table that caps total AI calls per UTC day.
+Generation uses Cloudflare AI Gateway and Gemma 4 26B A4B through the Workers AI
+binding. Prompts and responses are excluded from gateway logging.
+Production allows 1,000 short generations per day and 12 requests per minute
+per client IP at each Cloudflare location. Requests have bounded bodies and
+output tokens. No Groq key or external model credential is required.
+
+Build the client with Node 22 and `npm --prefix client ci && npm --prefix client run build`.
+Use Wrangler 4.161.0. Always apply D1 migrations to the target environment before
+deploying. Use `wrangler d1 migrations apply DB --remote --env staging` and
+`wrangler deploy --env staging` for staging. Test the workers.dev staging URL
+with `python3 scripts/smoke.py <url> --writes`. Deploy the clean, verified
+merge revision with `wrangler deploy --env=""`, then run the smoke script
+against the canonical URL without the writes flag.
+
+For an initial migration take a consistent SQLite backup, run
+`python3 scripts/import-origin.py <backup> > <private-import.sql>`, and import
+that private file into the empty migrated production database. Verify the
+catalog, dream and concept rows against the origin, including IDs and parent
+links. Never commit snapshots or import files. Keep origin data and DNS backups
+until rollback is retired. Export D1 and reconcile any new writes before any
+rollback to an origin database.
