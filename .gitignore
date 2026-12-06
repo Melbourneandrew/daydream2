@@ -3,3 +3,6 @@ node_modules
 *.db
 __pycache__/
 .vite/
+.wrangler/
+
+client/dist/
